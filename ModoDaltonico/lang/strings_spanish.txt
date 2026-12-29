@@ -1,0 +1,31 @@
+<?php
+/**
+ * ModoDaltonico - Textos en español.
+ */
+
+$s_plugin_ModoDaltonico_name = 'Modo Daltónico';
+$s_plugin_ModoDaltonico_description = 'Corrección de color accesible para protanopia, deuteranopia y tritanopia, con botón flotante y ayudas visuales para funciones y alertas.';
+$s_plugin_ModoDaltonico_activar = 'Activar';
+$s_plugin_ModoDaltonico_desactivar = 'Desactivar';
+$s_plugin_ModoDaltonico_protanopia = 'Protanopia (no ve el rojo)';
+$s_plugin_ModoDaltonico_deuteranopia = 'Deuteranopia (no ve el verde)';
+$s_plugin_ModoDaltonico_tritanopia = 'Tritanopia (no ve el azul)';
+$s_plugin_ModoDaltonico_guardar = 'Guardar';
+$s_plugin_ModoDaltonico_cancelar = 'Cancelar';
+$s_plugin_ModoDaltonico_modo_activo = 'Modo daltónico: ACTIVADO';
+$s_plugin_ModoDaltonico_modo_inactivo = 'Modo daltónico: DESACTIVADO';
+$s_plugin_ModoDaltonico_indicador_activo = 'Modo daltónico activo';
+$s_plugin_ModoDaltonico_configuracion = 'Modo Daltónico';
+$s_plugin_ModoDaltonico_activado = 'Activado';
+$s_plugin_ModoDaltonico_desactivado = 'Desactivado';
+
+$s_plugin_ModoDaltonico_config_title = 'Modo Daltónico - Configuración';
+$s_plugin_ModoDaltonico_estado_plugin = 'Estado del plugin';
+$s_plugin_ModoDaltonico_ayuda_estado = 'Si se desactiva, no se cargan el botón flotante ni los filtros.';
+$s_plugin_ModoDaltonico_activacion_defecto = 'Activación por defecto';
+$s_plugin_ModoDaltonico_ayuda_activacion_defecto = 'Estado inicial para navegadores sin preferencia guardada.';
+$s_plugin_ModoDaltonico_tipo_contraste = 'Tipo de contraste por defecto';
+$s_plugin_ModoDaltonico_ayuda_tipo_contraste = 'Cada usuario puede cambiarlo en cualquier momento desde el botón flotante.';
+$s_plugin_ModoDaltonico_selector_modo = 'Tipo de daltonismo';
+$s_plugin_ModoDaltonico_ayuda_boton = 'Enciende o apaga la corrección de color';
+$s_plugin_ModoDaltonico_widget_label = 'Controles del modo daltónico';

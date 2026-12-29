@@ -1,0 +1,215 @@
+/**
+ * ModoDaltonico - Estilos accesibles para MantisBT.
+ *
+ * Principios:
+ * - No se reescriben los colores de los elementos de MantisBT: se aplica un
+ *   filtro SVG (feColorMatrix de daltonización) sobre los hijos directos de
+ *   <body>. Los grises (texto negro/blanco, fondos neutros) se conservan, por
+ *   lo que la legibilidad y la jerarquía visual no cambian; solo se
+ *   redistribuyen los tonos que se confunden en cada tipo de daltonismo.
+ * - El filtro solo se activa cuando el JS ya insertó el SVG (clase
+ *   md-active en <html>). Si algo falla, la página queda intacta (CNF3).
+ * - Todo es parametrizable con variables CSS (CNF5); no se asume tema base.
+ */
+
+:root {
+	--md-widget-bg: #fff;
+	--md-widget-fg: #1b1b1b;
+	--md-widget-border: #5c5c5c;
+	--md-widget-radius: 6px;
+	--md-widget-gap: 8px;
+	--md-widget-offset: 16px;
+	--md-widget-z: 1030;
+	--md-widget-font: 13px;
+	--md-accent: #0b4f9c;
+	--md-accent-fg: #fff;
+	--md-focus: #000;
+	--md-focus-halo: #ffd400;
+	--md-safe-space: 72px;
+	--md-alert-mark: 6px;
+}
+
+/* ----------------------------------------------------------------------
+ * 1. Filtros de corrección (sin tocar colores de elementos)
+ * Se excluyen el propio widget y el SVG para no crear un bloque
+ * contenedor que rompa su posición fija.
+ * ---------------------------------------------------------------------- */
+html.md-active[data-md-mode="protanopia"] body > :not(.md-widget):not(.md-svg) {
+	filter: url("#md-filter-protanopia");
+}
+
+html.md-active[data-md-mode="deuteranopia"] body > :not(.md-widget):not(.md-svg) {
+	filter: url("#md-filter-deuteranopia");
+}
+
+html.md-active[data-md-mode="tritanopia"] body > :not(.md-widget):not(.md-svg) {
+	filter: url("#md-filter-tritanopia");
+}
+
+.md-svg {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------
+ * 2. Ayudas visuales no cromáticas para distinguir funciones y alertas
+ * (formas, subrayados y grosores; nunca colores nuevos de contenido).
+ * ---------------------------------------------------------------------- */
+html.md-active .main-content a:not(.btn):not(.label):not(.badge) {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+html.md-active .alert {
+	border-left-style: solid;
+	border-left-width: var(--md-alert-mark);
+}
+
+html.md-active .alert-danger,
+html.md-active .alert-warning {
+	font-weight: 600;
+}
+
+html.md-active .btn-danger,
+html.md-active .btn-success {
+	font-weight: 700;
+}
+
+html.md-active a:focus,
+html.md-active button:focus,
+html.md-active input:focus,
+html.md-active select:focus,
+html.md-active textarea:focus {
+	outline: 3px solid var(--md-focus);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px var(--md-focus-halo);
+}
+
+/* ----------------------------------------------------------------------
+ * 3. Widget flotante (botón, selector e indicador)
+ * ---------------------------------------------------------------------- */
+body.md-has-widget {
+	padding-bottom: var(--md-safe-space);
+}
+
+.md-widget {
+	position: fixed;
+	right: var(--md-widget-offset);
+	bottom: var(--md-widget-offset);
+	z-index: var(--md-widget-z);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--md-widget-gap);
+	max-width: calc(100vw - (2 * var(--md-widget-offset)));
+	padding: 6px 8px;
+	border: 1px solid var(--md-widget-border);
+	border-radius: var(--md-widget-radius);
+	background: var(--md-widget-bg);
+	color: var(--md-widget-fg);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+	font-size: var(--md-widget-font);
+	line-height: 1.3;
+}
+
+.md-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 32px;
+	padding: 4px 10px;
+	border: 2px solid var(--md-accent);
+	border-radius: var(--md-widget-radius);
+	background: var(--md-widget-bg);
+	color: var(--md-accent);
+	font-size: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.md-toggle[aria-pressed="true"] {
+	background: var(--md-accent);
+	color: var(--md-accent-fg);
+}
+
+.md-toggle-icon {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+	background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+.md-select-label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.md-select {
+	min-height: 32px;
+	padding: 2px 6px;
+	border: 1px solid var(--md-widget-border);
+	border-radius: var(--md-widget-radius);
+	background: var(--md-widget-bg);
+	color: var(--md-widget-fg);
+	font-size: inherit;
+}
+
+.md-select:disabled {
+	opacity: 0.6;
+}
+
+.md-badge {
+	padding: 2px 8px;
+	border: 1px dashed var(--md-widget-fg);
+	border-radius: 999px;
+	font-weight: 700;
+}
+
+.md-badge[hidden] {
+	display: none;
+}
+
+.md-toggle:focus,
+.md-select:focus {
+	outline: 3px solid var(--md-focus);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px var(--md-focus-halo);
+}
+
+@media (max-width: 480px) {
+	.md-widget {
+		right: 8px;
+		bottom: 8px;
+		left: 8px;
+		justify-content: space-between;
+	}
+
+	body.md-has-widget {
+		padding-bottom: calc(var(--md-safe-space) + 40px);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.md-toggle {
+		transition: background-color 0.15s ease, color 0.15s ease;
+	}
+}
+
+@media print {
+	.md-widget {
+		display: none;
+	}
+
+	html.md-active body > * {
+		filter: none !important;
+	}
+}
